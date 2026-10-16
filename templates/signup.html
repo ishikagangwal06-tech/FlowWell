@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block title %}Sign Up | FlowWell{% endblock %}
+{% block description %}Create your FlowWell account to understand your cycle and care for yourself with personal wellness tracking.{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <p class="eyebrow">FLOWWELL · A LITTLE MORE IN TUNE WITH YOU</p>
+    <h1>Create your account 🌷</h1>
+    <p>Understand your cycle. Care for yourself.</p>
+    <p>Your personal cycle and wellness tracker.</p>
+
+    <form method="POST">
+        <label>Choose a username</label>
+        <input name="username" required minlength="3" maxlength="80" autocomplete="username">
+
+        <label>Create a password</label>
+        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+
+        <button type="submit" class="primary-btn">Create account</button>
+    </form>
+
+    <p class="auth-link">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    <p class="small-note">Use a unique password. This student demo is not intended for sensitive real-world health data.</p>
+</section>
+{% endblock %}

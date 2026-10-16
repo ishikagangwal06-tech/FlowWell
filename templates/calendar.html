@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Cycle Calendar | FlowWell{% endblock %}
+{% block description %}Track period start and end dates and keep your cycle history organised with FlowWell.{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR CYCLE HISTORY</p>
+        <h1>Cycle Calendar 🗓️</h1>
+        <p>Record period dates and keep your history organised.</p>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Record a period</h2>
+    <form method="POST" class="form-grid">
+        <div>
+            <label>Period start date</label>
+            <input type="date" name="start_date" max="{{ today }}" required>
+        </div>
+        <div>
+            <label>Period end date (optional)</label>
+            <input type="date" name="end_date" max="{{ today }}">
+        </div>
+        <div class="form-full">
+            <button class="primary-btn" type="submit">Save period</button>
+        </div>
+    </form>
+</section>
+
+<section class="card section-space">
+    <h2>Recorded periods</h2>
+
+    {% if periods %}
+        {% for period in periods %}
+            <div class="record-row">
+                <div>
+                    <strong>{{ period.start_date.strftime("%d %b %Y") }}</strong>
+                    <p class="muted">
+                        {% if period.end_date %}
+                            Ended {{ period.end_date.strftime("%d %b %Y") }}
+                        {% else %}
+                            End date not recorded
+                        {% endif %}
+                    </p>
+                </div>
+                <form method="POST" action="{{ url_for('delete_period', period_id=period.id) }}"
+                      onsubmit="return confirm('Delete this period record?');">
+                    <button class="danger-btn" type="submit">Delete</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No periods recorded yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

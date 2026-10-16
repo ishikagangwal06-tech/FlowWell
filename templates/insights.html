@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+{% block title %}Insights | FlowWell{% endblock %}
+{% block description %}Explore your FlowWell cycle history, wellness trends, symptoms, and daily logs.{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR PERSONAL PATTERNS</p>
+        <h1>Insights & History 📊</h1>
+        <p>Explore the information you have logged over time.</p>
+    </div>
+    <a class="primary-btn button-link" href="{{ url_for('export_csv') }}">Export CSV</a>
+</div>
+
+<div class="grid">
+    <section class="card">
+        <p class="muted">Recorded periods</p>
+        <h2>{{ periods|length }}</h2>
+    </section>
+    <section class="card">
+        <p class="muted">Daily logs</p>
+        <h2>{{ logs|length }}</h2>
+    </section>
+    <section class="card">
+        <p class="muted">Average recorded cycle</p>
+        <h2>{{ average_cycle if average_cycle is not none else "—" }}{% if average_cycle is not none %} days{% endif %}</h2>
+    </section>
+</div>
+
+<section class="card section-space">
+    <h2>Pain and stress over time</h2>
+    {% if logs %}
+        <canvas id="wellnessChart" height="110"></canvas>
+    {% else %}
+        <p>Save a few daily logs to see your chart.</p>
+    {% endif %}
+</section>
+
+<section class="card section-space">
+    <h2>Most frequently recorded symptoms</h2>
+    {% if symptom_counts %}
+        {% for symptom, count in symptom_counts.items() %}
+            <div class="record-row">
+                <span>{{ symptom }}</span>
+                <span class="pill">{{ count }} log{{ "s" if count != 1 else "" }}</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No symptoms have been recorded yet.</p>
+    {% endif %}
+</section>
+
+<section class="card section-space">
+    <h2>Daily log history</h2>
+    {% if logs %}
+        {% for log in logs|reverse %}
+            <div class="record-row">
+                <div>
+                    <strong>{{ log.log_date.strftime("%d %b %Y") }}</strong>
+                    <p class="muted">{{ log.symptoms or "No symptoms recorded" }}</p>
+                    <p class="muted">Mood: {{ log.mood }} · Flow: {{ log.flow }}</p>
+                </div>
+                <div class="row-actions">
+                    <a href="{{ url_for('daily_log', day=log.log_date.isoformat()) }}">Edit</a>
+                    <form method="POST" action="{{ url_for('delete_log', log_id=log.id) }}"
+                          onsubmit="return confirm('Delete this daily log?');">
+                        <button class="danger-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No logs available yet.</p>
+    {% endif %}
+</section>
+
+<script id="chart-data" type="application/json">
+{{ {"labels": labels, "pain": pain_values, "stress": stress_values}|tojson }}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}

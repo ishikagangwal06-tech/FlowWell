@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block description %}FlowWell — Understand your cycle. Care for yourself. A personal menstrual cycle and wellness tracker.{% endblock %}">
+    <title>{% block title %}FlowWell{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('home') }}">FlowWell<span> ♥</span></a>
+
+        {% if current_user.is_authenticated %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('calendar') }}">Cycle Calendar</a>
+            <a href="{{ url_for('daily_log') }}">Daily Log</a>
+            <a href="{{ url_for('insights') }}">Insights</a>
+            <a href="{{ url_for('learn') }}">Learn</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="notice">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        FlowWell · Understand your cycle. Care for yourself. Personal tracking, not medical diagnosis.
+    </footer>
+</body>
+</html>

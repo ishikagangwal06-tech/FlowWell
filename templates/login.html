@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% block title %}Login | FlowWell{% endblock %}
+{% block description %}Sign in to FlowWell to understand your cycle and care for yourself with personal wellness tracking.{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <p class="eyebrow">FLOWWELL · YOUR PERSONAL WELLNESS SPACE</p>
+    <h1>Welcome back 💗</h1>
+    <p>Understand your cycle. Care for yourself.</p>
+    <p>Sign in to view your cycle and wellness records.</p>
+
+    <form method="POST">
+        <label>Username</label>
+        <input name="username" required minlength="3" autocomplete="username">
+
+        <label>Password</label>
+        <input type="password" name="password" required autocomplete="current-password">
+
+        <button type="submit" class="primary-btn">Login</button>
+    </form>
+
+    <p class="auth-link">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</section>
+{% endblock %}

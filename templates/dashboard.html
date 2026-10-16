@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | FlowWell{% endblock %}
+{% block description %}Your FlowWell dashboard for cycle estimates, daily wellness check-ins, and recent health logs.{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR WELLNESS OVERVIEW</p>
+        <h1>Welcome to FlowWell, {{ current_user.username }} 🌸</h1>
+        <p>Take a moment to check in with yourself.</p>
+    </div>
+    <a class="primary-btn button-link" href="{{ url_for('daily_log') }}">+ Daily check-in</a>
+</div>
+
+<div class="grid">
+    <section class="card highlight">
+        <p class="muted">Estimated next period</p>
+        {% if info.next_period %}
+            <h2>{{ info.next_period.strftime("%d %b %Y") }}</h2>
+            <p>Estimated from your records. Check whether this date has passed.</p>
+        {% else %}
+            <h2>Not available yet</h2>
+            <p>Record your period to begin tracking.</p>
+        {% endif %}
+        
+    </section>
+
+    <section class="card">
+        <p class="muted">Current cycle day</p>
+        <h2>{{ info.cycle_day if info.cycle_day else "—" }}</h2>
+        <p>Counted from your latest recorded period start.</p>
+    </section>
+
+    <section class="card">
+        <p class="muted">Average cycle length</p>
+        <h2>{{ info.average_length }} days</h2>
+        <p>Calculated from history where possible.</p>
+    </section>
+
+    <section class="card">
+        <p class="muted">Estimated phase</p>
+        <h2 class="phase-title">{{ info.phase }}</h2>
+        <p>Phase labels are approximate, not confirmed biological measurements.</p>
+    </section>
+</div>
+
+<section class="card section-space">
+    <div class="section-title">
+        <div>
+            <h2>Today's check-in</h2>
+            <p class="muted">Small details can help you notice patterns over time.</p>
+        </div>
+        <a href="{{ url_for('daily_log') }}">Open daily log →</a>
+    </div>
+
+    {% if today %}
+        <p><strong>Flow:</strong> {{ today.flow }}</p>
+        <p><strong>Symptoms:</strong> {{ today.symptoms or "None recorded" }}</p>
+        <p><strong>Mood:</strong> {{ today.mood }}</p>
+    {% else %}
+        <p>You haven't logged today's wellness information yet.</p>
+    {% endif %}
+</section>
+
+<section class="card section-space">
+    <div class="section-title">
+        <h2>Recent health logs</h2>
+        <a href="{{ url_for('insights') }}">View all →</a>
+    </div>
+
+    {% if recent_logs %}
+        {% for log in recent_logs %}
+            <div class="record-row">
+                <div>
+                    <strong>{{ log.log_date.strftime("%d %b %Y") }}</strong>
+                    <p class="muted">{{ log.symptoms or "No symptoms recorded" }}</p>
+                </div>
+                <span class="pill">Pain: {{ log.pain_level }}/5</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No logs yet. Add your first daily check-in.</p>
+    {% endif %}
+</section>
+
+<div class="disclaimer">
+    Cycle estimates can be inaccurate, especially with irregular cycles or limited history.
+    They should not be used to prevent pregnancy or diagnose a health condition.
+</div>
+{% endblock %}

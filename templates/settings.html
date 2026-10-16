@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+{% block title %}Settings | FlowWell{% endblock %}
+{% block description %}Manage your FlowWell cycle length and period duration preferences.{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">YOUR PREFERENCES</p>
+        <h1>Cycle settings ⚙️</h1>
+        <p>These values help the app estimate dates when your history is limited.</p>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Cycle preferences</h2>
+
+    <form method="POST" class="form-grid">
+        <div>
+            <label>Usual cycle length (days)</label>
+            <input type="number" name="cycle_length" min="15" max="60"
+                   value="{{ current_user.usual_cycle_length }}" required>
+        </div>
+
+        <div>
+            <label>Usual period duration (days)</label>
+            <input type="number" name="period_length" min="1" max="15"
+                   value="{{ current_user.usual_period_length }}" required>
+        </div>
+
+        <div class="form-full">
+            <button class="primary-btn" type="submit">Save settings</button>
+        </div>
+    </form>
+</section>
+
+<section class="card section-space">
+    <h2>Privacy reminder</h2>
+    <p>Only use test data while developing this project. Before real-world deployment, add account deletion, CSRF protection, secure production settings and a privacy policy.</p>
+</section>
+{% endblock %}
